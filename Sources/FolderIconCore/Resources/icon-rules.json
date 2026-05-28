@@ -1,0 +1,218 @@
+[
+  {
+    "id": "misc",
+    "displayName": "Misc",
+    "keywords": ["misc", "random", "stuff", "other", "others", "general", "temp", "temporary", "scratch", "unsorted", "inbox", "todo", "wip", "experiments", "experiment"],
+    "color": "#94A3B8",
+    "symbolName": "square.grid.2x2.fill",
+    "colors": ["#94A3B8", "#64748B", "#38BDF8", "#A78BFA", "#34D399", "#F59E0B", "#F472B6"],
+    "symbolNames": ["tray.fill", "tray.full.fill", "square.grid.2x2.fill", "shippingbox.fill", "archivebox.fill", "sparkles", "circle.hexagongrid.fill", "folder.fill.badge.gearshape"]
+  },
+  {
+    "id": "code",
+    "displayName": "Code",
+    "keywords": ["code", "codex", "src", "source", "github", "git", "repo", "repos", "dev", "development", "app", "apps", "api", "server", "client", "swift", "python", "javascript", "typescript", "node", "react", "next", "xcode", "terminal"],
+    "color": "#37A2FF",
+    "symbolName": "chevron.left.forwardslash.chevron.right",
+    "colors": ["#2DD4BF", "#22C55E", "#38BDF8", "#60A5FA", "#34D399", "#818CF8", "#5EEAD4", "#4ADE80"],
+    "symbolNames": ["gearshape.2.fill", "chevron.left.forwardslash.chevron.right", "curlybraces", "terminal.fill", "hammer.fill", "network", "point.3.connected.trianglepath.dotted", "apple.terminal.fill", "bolt.horizontal.fill"]
+  },
+  {
+    "id": "games",
+    "displayName": "Games",
+    "keywords": ["game", "games", "gaming", "roblox", "unity", "unreal", "steam", "minecraft", "battle", "level", "levels", "rpg", "fps", "quest", "quests", "studio"],
+    "color": "#7C3AED",
+    "symbolName": "gamecontroller.fill",
+    "colors": ["#8B5CF6", "#A855F7", "#D946EF", "#F97316", "#FB7185", "#6366F1", "#C084FC", "#FF7A59"],
+    "symbolNames": ["trophy.fill", "flag.checkered", "gamecontroller.fill", "arcade.stick.console.fill", "scope", "target", "wand.and.stars", "bolt.fill", "shield.fill"]
+  },
+  {
+    "id": "design",
+    "displayName": "Design",
+    "keywords": ["design", "figma", "sketch", "asset", "assets", "brand", "logo", "ui", "ux", "mockup", "wireframe", "palette", "font", "icons"],
+    "color": "#B86BFF",
+    "symbolName": "paintpalette.fill",
+    "colors": ["#B86BFF", "#D946EF", "#FF5C8A", "#C77DFF", "#6D7BFF", "#E76F51"],
+    "symbolNames": ["paintpalette.fill", "pencil.and.outline", "wand.and.stars", "eyedropper.full", "scribble.variable", "slider.horizontal.3", "swatchpalette.fill", "lasso"]
+  },
+  {
+    "id": "finance",
+    "displayName": "Finance",
+    "keywords": ["tax", "taxes", "invoice", "invoices", "finance", "budget", "receipt", "receipts", "payroll", "bank", "accounting", "money", "bills", "expenses"],
+    "color": "#3CB371",
+    "symbolName": "dollarsign.circle.fill",
+    "colors": ["#28A745", "#3CB371", "#06D6A0", "#2A9D8F", "#8AC926", "#F2B84B"],
+    "symbolNames": ["dollarsign.circle.fill", "creditcard.fill", "banknote.fill", "chart.line.uptrend.xyaxis", "receipt.fill", "briefcase.fill", "building.columns.fill"]
+  },
+  {
+    "id": "photos",
+    "displayName": "Photos",
+    "keywords": ["photo", "photos", "image", "images", "camera", "pictures", "pics", "screenshot", "screenshots", "media", "wallpaper", "png", "jpg"],
+    "color": "#FF7A59",
+    "symbolName": "photo.fill",
+    "colors": ["#FF7A59", "#E76F51", "#F2B84B", "#FF5C8A", "#00A7E1", "#4D908E"],
+    "symbolNames": ["photo.fill", "camera.fill", "photo.on.rectangle.angled", "sparkles.rectangle.stack.fill", "rectangle.stack.fill", "viewfinder", "camera.aperture"]
+  },
+  {
+    "id": "documents",
+    "displayName": "Documents",
+    "keywords": ["doc", "docs", "document", "documents", "paper", "papers", "notes", "writing", "draft", "drafts", "pdf", "forms", "contract", "contracts"],
+    "color": "#F2B84B",
+    "symbolName": "doc.text.fill",
+    "colors": ["#F2B84B", "#E76F51", "#8C9AA6", "#577590", "#4F7DFF", "#C77DFF"],
+    "symbolNames": ["doc.text.fill", "doc.richtext.fill", "note.text", "book.closed.fill", "text.book.closed.fill", "doc.on.doc.fill", "list.clipboard.fill", "text.page.fill"]
+  },
+  {
+    "id": "work",
+    "displayName": "Work",
+    "keywords": ["work", "office", "client", "clients", "project", "projects", "meeting", "meetings", "team", "teams", "company", "business", "roadmap"],
+    "color": "#4361EE",
+    "symbolName": "briefcase.fill",
+    "colors": ["#4361EE", "#4F7DFF", "#577590", "#00A7E1", "#4D908E", "#8C9AA6"],
+    "symbolNames": ["briefcase.fill", "person.2.fill", "building.2.fill", "calendar", "checklist", "bubble.left.and.bubble.right.fill", "chart.bar.xaxis", "target"]
+  },
+  {
+    "id": "music",
+    "displayName": "Music",
+    "keywords": ["music", "audio", "song", "songs", "sound", "sounds", "mix", "mixes", "podcast", "voice", "recording", "recordings"],
+    "color": "#FF5C8A",
+    "symbolName": "music.note",
+    "colors": ["#FF5C8A", "#D946EF", "#B86BFF", "#7C3AED", "#E84855", "#FF7A59"],
+    "symbolNames": ["music.note", "music.mic", "waveform", "hifispeaker.fill", "headphones", "record.circle.fill", "music.quarternote.3"]
+  },
+  {
+    "id": "video",
+    "displayName": "Video",
+    "keywords": ["video", "videos", "movie", "movies", "film", "films", "clips", "youtube", "tiktok", "reels", "edit", "edits"],
+    "color": "#6D7BFF",
+    "symbolName": "film.fill",
+    "colors": ["#6D7BFF", "#7C3AED", "#4361EE", "#E84855", "#FF5C8A", "#577590"],
+    "symbolNames": ["film.fill", "video.fill", "play.rectangle.fill", "movieclapper.fill", "sparkles.tv.fill", "rectangle.on.rectangle.angled", "play.circle.fill"]
+  },
+  {
+    "id": "school",
+    "displayName": "School",
+    "keywords": ["school", "class", "classes", "course", "courses", "homework", "study", "studies", "college", "university", "lesson", "lessons"],
+    "color": "#00A896",
+    "symbolName": "graduationcap.fill",
+    "colors": ["#00A896", "#14B8A6", "#06D6A0", "#37A2FF", "#4F7DFF", "#F2B84B"],
+    "symbolNames": ["graduationcap.fill", "book.closed.fill", "pencil.and.ruler.fill", "studentdesk", "list.clipboard.fill", "brain.head.profile", "books.vertical.fill"]
+  },
+  {
+    "id": "downloads",
+    "displayName": "Downloads",
+    "keywords": ["download", "downloads", "install", "installer", "pkg", "dmg", "incoming", "drop", "inbox"],
+    "color": "#00A7E1",
+    "symbolName": "arrow.down.circle.fill",
+    "colors": ["#00A7E1", "#37A2FF", "#4F7DFF", "#14B8A6", "#8C9AA6", "#577590"],
+    "symbolNames": ["arrow.down.circle.fill", "tray.and.arrow.down.fill", "square.and.arrow.down.fill", "icloud.and.arrow.down.fill", "shippingbox.fill", "tray.fill"]
+  },
+  {
+    "id": "travel",
+    "displayName": "Travel",
+    "keywords": ["travel", "trip", "trips", "flight", "flights", "hotel", "hotels", "vacation", "passport", "map", "tickets"],
+    "color": "#06D6A0",
+    "symbolName": "airplane",
+    "colors": ["#06D6A0", "#00A896", "#00A7E1", "#37A2FF", "#F2B84B", "#FF7A59"],
+    "symbolNames": ["airplane", "map.fill", "mappin.and.ellipse", "suitcase.fill", "figure.walk", "globe.americas.fill", "tram.fill"]
+  },
+  {
+    "id": "health",
+    "displayName": "Health",
+    "keywords": ["health", "medical", "doctor", "fitness", "workout", "gym", "medicine", "meds", "therapy", "wellness"],
+    "color": "#E84855",
+    "symbolName": "heart.fill",
+    "colors": ["#E84855", "#FF5C8A", "#FF7A59", "#28A745", "#00A896", "#F2B84B"],
+    "symbolNames": ["heart.fill", "cross.case.fill", "pills.fill", "figure.run", "waveform.path.ecg", "stethoscope", "dumbbell.fill"]
+  },
+  {
+    "id": "home",
+    "displayName": "Home",
+    "keywords": ["home", "house", "apartment", "rent", "mortgage", "utilities", "repair", "repairs", "family", "chores"],
+    "color": "#A06C48",
+    "symbolName": "house.fill",
+    "colors": ["#A06C48", "#E76F51", "#F2B84B", "#8C9AA6", "#4D908E", "#577590"],
+    "symbolNames": ["house.fill", "sofa.fill", "lightbulb.fill", "wrench.and.screwdriver.fill", "key.fill", "washer.fill", "fork.knife"]
+  },
+  {
+    "id": "reading",
+    "displayName": "Reading",
+    "keywords": ["book", "books", "reading", "library", "kindle", "articles", "research", "papers", "paper", "journal"],
+    "color": "#C77DFF",
+    "symbolName": "books.vertical.fill",
+    "colors": ["#C77DFF", "#B86BFF", "#7C3AED", "#F2B84B", "#577590", "#A06C48"],
+    "symbolNames": ["books.vertical.fill", "book.closed.fill", "text.book.closed.fill", "newspaper.fill", "eyeglasses", "bookmark.fill", "doc.text.magnifyingglass"]
+  },
+  {
+    "id": "archive",
+    "displayName": "Archive",
+    "keywords": ["archive", "archives", "old", "backup", "backups", "zip", "storage", "saved", "history", "legacy"],
+    "color": "#8C9AA6",
+    "symbolName": "archivebox.fill",
+    "colors": ["#8C9AA6", "#577590", "#4D908E", "#A06C48", "#667085", "#4361EE"],
+    "symbolNames": ["archivebox.fill", "externaldrive.fill", "shippingbox.fill", "tray.full.fill", "lock.fill", "clock.arrow.circlepath", "cabinet.fill"]
+  },
+  {
+    "id": "ai",
+    "displayName": "AI",
+    "keywords": ["ai", "chatgpt", "openai", "claude", "llm", "agent", "agents", "prompts", "prompt", "models", "model", "machine-learning", "ml"],
+    "color": "#22D3EE",
+    "symbolName": "sparkles",
+    "colors": ["#22D3EE", "#38BDF8", "#818CF8", "#A78BFA", "#2DD4BF", "#60A5FA"],
+    "symbolNames": ["sparkles", "brain.head.profile", "wand.and.stars", "bubble.left.and.text.bubble.right.fill", "cpu.fill", "bolt.fill", "circle.hexagongrid.fill"]
+  },
+  {
+    "id": "admin",
+    "displayName": "Admin",
+    "keywords": ["admin", "settings", "config", "configuration", "setup", "ops", "operations", "system", "systems", "management"],
+    "color": "#FB923C",
+    "symbolName": "gearshape.fill",
+    "colors": ["#FB923C", "#F97316", "#F59E0B", "#94A3B8", "#64748B", "#38BDF8"],
+    "symbolNames": ["gearshape.fill", "gearshape.2.fill", "slider.horizontal.3", "switch.2", "wrench.and.screwdriver.fill", "checklist"]
+  },
+  {
+    "id": "sales",
+    "displayName": "Sales",
+    "keywords": ["sales", "leads", "lead", "customers", "customer", "crm", "pipeline", "deals", "deal", "prospects", "revenue"],
+    "color": "#84CC16",
+    "symbolName": "chart.line.uptrend.xyaxis",
+    "colors": ["#84CC16", "#22C55E", "#10B981", "#F59E0B", "#38BDF8", "#6366F1"],
+    "symbolNames": ["chart.line.uptrend.xyaxis", "person.crop.circle.badge.plus", "phone.fill", "envelope.fill", "target", "briefcase.fill"]
+  },
+  {
+    "id": "recipes",
+    "displayName": "Recipes",
+    "keywords": ["recipe", "recipes", "food", "cooking", "cook", "kitchen", "meal", "meals", "dinner", "lunch", "breakfast"],
+    "color": "#FB7185",
+    "symbolName": "fork.knife",
+    "colors": ["#FB7185", "#F97316", "#F59E0B", "#84CC16", "#EF4444", "#A16207"],
+    "symbolNames": ["fork.knife", "takeoutbag.and.cup.and.straw.fill", "carrot.fill", "birthday.cake.fill", "cup.and.saucer.fill", "leaf.fill"]
+  },
+  {
+    "id": "favorites",
+    "displayName": "Favorites",
+    "keywords": ["favorite", "favorites", "starred", "important", "best", "saved", "shortcuts", "pinned"],
+    "color": "#A78BFA",
+    "symbolName": "star.fill",
+    "colors": ["#A78BFA", "#C084FC", "#F472B6", "#FACC15", "#60A5FA", "#34D399"],
+    "symbolNames": ["star.fill", "heart.fill", "bookmark.fill", "pin.fill", "flag.fill", "sparkles"]
+  },
+  {
+    "id": "legal",
+    "displayName": "Legal",
+    "keywords": ["legal", "law", "lawyer", "contracts", "contract", "terms", "privacy", "policy", "policies", "compliance", "court"],
+    "color": "#64748B",
+    "symbolName": "building.columns.fill",
+    "colors": ["#64748B", "#475569", "#334155", "#8B5CF6", "#0EA5E9", "#F59E0B"],
+    "symbolNames": ["building.columns.fill", "scroll.fill", "signature", "doc.text.fill", "checkmark.seal.fill", "lock.doc.fill"]
+  },
+  {
+    "id": "personal",
+    "displayName": "Personal",
+    "keywords": ["personal", "private", "me", "mine", "journal", "diary", "life", "ideas", "idea"],
+    "color": "#F472B6",
+    "symbolName": "person.fill",
+    "colors": ["#F472B6", "#FB7185", "#A78BFA", "#60A5FA", "#34D399", "#FACC15"],
+    "symbolNames": ["person.fill", "person.crop.circle.fill", "heart.fill", "lightbulb.fill", "sparkles", "scribble.variable"]
+  }
+]
