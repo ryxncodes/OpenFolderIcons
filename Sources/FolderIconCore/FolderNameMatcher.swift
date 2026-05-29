@@ -26,6 +26,17 @@ public struct FolderNameMatcher: Sendable {
         return variedFallback(folderName: folderName, variantSeed: variantSeed)
     }
 
+    public func overrideRule(for folderName: String, override: FolderIconOverride) -> IconRule {
+        IconRule(
+            id: "manual",
+            displayName: "Manual",
+            keywords: [],
+            color: override.color,
+            symbolName: override.symbolName,
+            variantKey: folderName
+        )
+    }
+
     static func normalize(_ value: String) -> String {
         value
             .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)

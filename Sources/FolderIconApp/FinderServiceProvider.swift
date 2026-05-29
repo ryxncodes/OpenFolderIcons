@@ -6,47 +6,21 @@ final class FinderServiceProvider: NSObject {
     private let iconService: FolderIconService
     private let applicationStore: IconApplicationStore
     private let finderViewPreserver: FinderViewPreserver
+    private let editHandler: ([URL]) -> Void
     private let queue = DispatchQueue(label: "dev.openfoldericons.services", qos: .userInitiated)
 
     init(
         matcher: @escaping () -> FolderNameMatcher,
         iconService: FolderIconService,
         applicationStore: IconApplicationStore,
-        finderViewPreserver: FinderViewPreserver = FinderViewPreserver()
+        finderViewPreserver: FinderViewPreserver = FinderViewPreserver(),
+        editHandler: @escaping ([URL]) -> Void = { _ in }
     ) {
         self.matcher = matcher
         self.iconService = iconService
         self.applicationStore = applicationStore
         self.finderViewPreserver = finderViewPreserver
-    }
-
-    @objc func applyFolderIcon(
-        _ pasteboard: NSPasteboard,
-        userData: String,
-        error: AutoreleasingUnsafeMutablePointer<NSString>
-    ) {
-        let urls = folderURLs(from: pasteboard)
-        guard !urls.isEmpty else {
-            error.pointee = "Select one or more folders in Finder." as NSString
-            return
-        }
-
-        let matcher = matcher()
-        let iconService = iconService
-        let applicationStore = applicationStore
-        let finderViewPreserver = finderViewPreserver
-        queue.async {
-            for url in urls {
-                let rule = matcher.match(folderName: url.lastPathComponent)
-                do {
-                    try iconService.replace(rule: rule, to: url)
-                    applicationStore.mark(folderURL: url, signature: rule.signature)
-                } catch {
-                    applicationStore.clear(folderURL: url)
-                }
-            }
-            finderViewPreserver.refresh(folderURLs: urls)
-        }
+        self.editHandler = editHandler
     }
 
     @objc func resetFolderIcon(
@@ -67,6 +41,7 @@ final class FinderServiceProvider: NSObject {
             for url in urls {
                 try? iconService.reset(folderURL: url)
                 applicationStore.clear(folderURL: url)
+                applicationStore.clearIconOverride(for: url)
             }
             finderViewPreserver.refresh(folderURLs: urls)
         }
@@ -89,6 +64,7 @@ final class FinderServiceProvider: NSObject {
         let finderViewPreserver = finderViewPreserver
         queue.async {
             for url in urls {
+                applicationStore.clearIconOverride(for: url)
                 let seed = applicationStore.incrementRerollSeed(for: url)
                 let rule = matcher.match(folderName: url.lastPathComponent, variantSeed: seed)
                 do {
@@ -100,6 +76,20 @@ final class FinderServiceProvider: NSObject {
             }
             finderViewPreserver.refresh(folderURLs: urls)
         }
+    }
+
+    @objc func editFolderIcon(
+        _ pasteboard: NSPasteboard,
+        userData: String,
+        error: AutoreleasingUnsafeMutablePointer<NSString>
+    ) {
+        let urls = folderURLs(from: pasteboard)
+        guard !urls.isEmpty else {
+            error.pointee = "Select a folder in Finder." as NSString
+            return
+        }
+
+        editHandler(urls)
     }
 
     private func folderURLs(from pasteboard: NSPasteboard) -> [URL] {

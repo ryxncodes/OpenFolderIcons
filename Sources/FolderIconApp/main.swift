@@ -18,6 +18,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var watcher: FolderWatcher?
     private var settingsWindowController: SettingsWindowController?
     private var previewWindowController: PreviewWindowController?
+    private var editorWindowController: FolderIconEditorWindowController?
     private var finderServiceProvider: FinderServiceProvider?
     private var pendingChangedURLs = Set<URL>()
     private var debounceWorkItem: DispatchWorkItem?
@@ -40,6 +41,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Settings...", action: #selector(openSettings), keyEquivalent: ","))
         menu.addItem(NSMenuItem(title: "Preview Icons...", action: #selector(openPreview), keyEquivalent: "p"))
+        menu.addItem(NSMenuItem(title: "Edit Folder Icon...", action: #selector(openFolderIconEditorFromMenu), keyEquivalent: "i"))
         menu.addItem(NSMenuItem(title: "Apply Icons Now", action: #selector(applyIconsNow), keyEquivalent: "a"))
         menu.addItem(NSMenuItem(title: "Re-roll Icons In Watched Folders", action: #selector(rerollIcons), keyEquivalent: "e"))
         menu.addItem(NSMenuItem(title: "Reset Icons In Watched Folders", action: #selector(resetIcons), keyEquivalent: "r"))
@@ -53,7 +55,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             matcher: { [weak self] in self?.matcher ?? FolderNameMatcher(rules: [.fallback]) },
             iconService: iconService,
             applicationStore: applicationStore,
-            finderViewPreserver: finderViewPreserver
+            finderViewPreserver: finderViewPreserver,
+            editHandler: { [weak self] urls in
+                guard let self, let url = urls.first else { return }
+                openEditor(for: url)
+            }
         )
         finderServiceProvider = provider
         NSApp.servicesProvider = provider
@@ -87,6 +93,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         controller.update(names: sampleNames, matcher: matcher)
         previewWindowController = controller
+        NSApp.activate(ignoringOtherApps: true)
+        controller.showWindow(nil)
+    }
+
+    @objc private func openFolderIconEditorFromMenu() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.allowsMultipleSelection = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        openEditor(for: url)
+    }
+
+    private func openEditor(for folderURL: URL) {
+        let currentRule = currentRule(for: folderURL)
+        let controller = FolderIconEditorWindowController(
+            folderURL: folderURL,
+            initialRule: currentRule,
+            availableSymbols: availableSymbols(for: currentRule),
+            renderer: iconService.renderer,
+            onApply: { [weak self] url, override in
+                self?.applyManualOverride(override, to: url)
+            },
+            onReset: { [weak self] url in
+                self?.clearManualOverride(for: url)
+            }
+        )
+        editorWindowController = controller
         NSApp.activate(ignoringOtherApps: true)
         controller.showWindow(nil)
     }
@@ -239,7 +273,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             autoreleasepool {
                 for folder in scanner.childFolders(in: watchedFolder, excluding: excluded) {
                     let seed = applicationStore.rerollSeed(for: folder)
-                    let rule = matcher.match(folderName: folder.lastPathComponent, variantSeed: seed)
+                    let rule = applicationStore.iconOverride(for: folder).map {
+                        matcher.overrideRule(for: folder.lastPathComponent, override: $0)
+                    } ?? matcher.match(folderName: folder.lastPathComponent, variantSeed: seed)
                     guard force || applicationStore.signature(for: folder) != rule.signature else {
                         continue
                     }
@@ -267,6 +303,55 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ]
 
         return Array(NSOrderedSet(array: watchedFolderNames + defaults)) as? [String] ?? defaults
+    }
+
+    private func applyManualOverride(_ override: FolderIconOverride, to folderURL: URL) {
+        applicationStore.setIconOverride(override, for: folderURL)
+        let rule = matcher.overrideRule(for: folderURL.lastPathComponent, override: override)
+        iconWorkQueue.async { [iconService, applicationStore, finderViewPreserver] in
+            do {
+                try iconService.replace(rule: rule, to: folderURL)
+                applicationStore.mark(folderURL: folderURL, signature: rule.signature)
+            } catch {
+                applicationStore.clear(folderURL: folderURL)
+            }
+            finderViewPreserver.refresh(folderURLs: [folderURL])
+        }
+    }
+
+    private func clearManualOverride(for folderURL: URL) {
+        applicationStore.clearIconOverride(for: folderURL)
+        let seed = applicationStore.rerollSeed(for: folderURL)
+        let rule = matcher.match(folderName: folderURL.lastPathComponent, variantSeed: seed)
+        iconWorkQueue.async { [iconService, applicationStore, finderViewPreserver] in
+            do {
+                try iconService.replace(rule: rule, to: folderURL)
+                applicationStore.mark(folderURL: folderURL, signature: rule.signature)
+            } catch {
+                applicationStore.clear(folderURL: folderURL)
+            }
+            finderViewPreserver.refresh(folderURLs: [folderURL])
+        }
+    }
+
+    private func currentRule(for folderURL: URL) -> IconRule {
+        if let override = applicationStore.iconOverride(for: folderURL) {
+            return matcher.overrideRule(for: folderURL.lastPathComponent, override: override)
+        }
+        let seed = applicationStore.rerollSeed(for: folderURL)
+        return matcher.match(folderName: folderURL.lastPathComponent, variantSeed: seed)
+    }
+
+    private func availableSymbols(for rule: IconRule) -> [String] {
+        let defaults = [
+            "folder.fill.badge.gearshape", "sparkles", "star.fill", "heart.fill", "tray.fill",
+            "briefcase.fill", "terminal.fill", "hammer.fill", "paintpalette.fill", "photo.fill",
+            "gamecontroller.fill", "trophy.fill", "books.vertical.fill", "graduationcap.fill",
+            "house.fill", "person.2.fill", "person.3.fill", "film.fill", "music.note",
+            "calendar", "bag.fill", "car.fill", "doc.text.fill", "archivebox.fill"
+        ]
+        var seen = Set<String>()
+        return (rule.availableSymbolNames + defaults).filter { seen.insert($0).inserted }
     }
 }
 

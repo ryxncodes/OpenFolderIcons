@@ -81,7 +81,7 @@ public extension IconRule {
     }
 }
 
-extension NSColor {
+public extension NSColor {
     convenience init?(hex: String) {
         let value = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
         guard value.count == 6, let number = Int(value, radix: 16) else {
@@ -92,5 +92,13 @@ extension NSColor {
         let green = CGFloat((number >> 8) & 0xFF) / 255.0
         let blue = CGFloat(number & 0xFF) / 255.0
         self.init(srgbRed: red, green: green, blue: blue, alpha: 1.0)
+    }
+
+    var hexString: String {
+        let converted = usingColorSpace(.sRGB) ?? self
+        let red = max(0, min(255, Int(round(converted.redComponent * 255))))
+        let green = max(0, min(255, Int(round(converted.greenComponent * 255))))
+        let blue = max(0, min(255, Int(round(converted.blueComponent * 255))))
+        return String(format: "#%02X%02X%02X", red, green, blue)
     }
 }

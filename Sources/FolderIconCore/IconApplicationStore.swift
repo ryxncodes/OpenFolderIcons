@@ -1,9 +1,20 @@
 import Foundation
 
+public struct FolderIconOverride: Codable, Equatable, Sendable {
+    public let color: String
+    public let symbolName: String
+
+    public init(color: String, symbolName: String) {
+        self.color = color
+        self.symbolName = symbolName
+    }
+}
+
 public final class IconApplicationStore: @unchecked Sendable {
     private let defaults: UserDefaults
     private let key = "OpenFolderIcons.appliedSignatures"
     private let rerollKey = "OpenFolderIcons.rerollSeeds"
+    private let overrideKey = "OpenFolderIcons.manualOverrides"
     private let lock = NSLock()
 
     public init(defaults: UserDefaults = .standard) {
@@ -32,6 +43,28 @@ public final class IconApplicationStore: @unchecked Sendable {
         }
     }
 
+    public func iconOverride(for folderURL: URL) -> FolderIconOverride? {
+        lock.withLock {
+            overrideDictionary()[folderURL.path]
+        }
+    }
+
+    public func setIconOverride(_ override: FolderIconOverride, for folderURL: URL) {
+        lock.withLock {
+            var values = overrideDictionary()
+            values[folderURL.path] = override
+            saveOverrideDictionary(values)
+        }
+    }
+
+    public func clearIconOverride(for folderURL: URL) {
+        lock.withLock {
+            var values = overrideDictionary()
+            values.removeValue(forKey: folderURL.path)
+            saveOverrideDictionary(values)
+        }
+    }
+
     public func rerollSeed(for folderURL: URL) -> Int {
         lock.withLock {
             rerollDictionary()[folderURL.path] ?? 0
@@ -55,6 +88,19 @@ public final class IconApplicationStore: @unchecked Sendable {
 
     private func rerollDictionary() -> [String: Int] {
         defaults.dictionary(forKey: rerollKey) as? [String: Int] ?? [:]
+    }
+
+    private func overrideDictionary() -> [String: FolderIconOverride] {
+        guard let data = defaults.data(forKey: overrideKey),
+              let values = try? JSONDecoder().decode([String: FolderIconOverride].self, from: data) else {
+            return [:]
+        }
+        return values
+    }
+
+    private func saveOverrideDictionary(_ values: [String: FolderIconOverride]) {
+        guard let data = try? JSONEncoder().encode(values) else { return }
+        defaults.set(data, forKey: overrideKey)
     }
 }
 

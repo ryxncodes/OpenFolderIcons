@@ -5,7 +5,7 @@
     "keywords": ["misc", "random", "stuff", "other", "others", "general", "temp", "temporary", "scratch", "unsorted", "inbox", "todo", "wip", "experiments", "experiment"],
     "color": "#94A3B8",
     "symbolName": "square.grid.2x2.fill",
-    "colors": ["#94A3B8", "#64748B", "#38BDF8", "#A78BFA", "#34D399", "#F59E0B", "#F472B6"],
+    "colors": ["#94A3B8", "#64748B", "#A78BFA", "#F59E0B", "#F472B6", "#34D399"],
     "symbolNames": ["tray.fill", "tray.full.fill", "square.grid.2x2.fill", "shippingbox.fill", "archivebox.fill", "sparkles", "circle.hexagongrid.fill", "folder.fill.badge.gearshape"]
   },
   {
@@ -14,7 +14,7 @@
     "keywords": ["code", "codex", "src", "source", "github", "git", "repo", "repos", "dev", "development", "app", "apps", "api", "server", "client", "swift", "python", "javascript", "typescript", "node", "react", "next", "xcode", "terminal"],
     "color": "#37A2FF",
     "symbolName": "chevron.left.forwardslash.chevron.right",
-    "colors": ["#2DD4BF", "#22C55E", "#38BDF8", "#60A5FA", "#34D399", "#818CF8", "#5EEAD4", "#4ADE80"],
+    "colors": ["#2DD4BF", "#22C55E", "#34D399", "#5EEAD4", "#A78BFA", "#F59E0B"],
     "symbolNames": ["gearshape.2.fill", "chevron.left.forwardslash.chevron.right", "curlybraces", "terminal.fill", "hammer.fill", "network", "point.3.connected.trianglepath.dotted", "apple.terminal.fill", "bolt.horizontal.fill"]
   },
   {
@@ -68,7 +68,7 @@
     "keywords": ["work", "office", "client", "clients", "project", "projects", "meeting", "meetings", "team", "teams", "company", "business", "roadmap"],
     "color": "#4361EE",
     "symbolName": "briefcase.fill",
-    "colors": ["#4361EE", "#4F7DFF", "#577590", "#00A7E1", "#4D908E", "#8C9AA6"],
+    "colors": ["#94A3B8", "#64748B", "#F59E0B", "#A78BFA", "#4D908E", "#E76F51"],
     "symbolNames": ["briefcase.fill", "person.2.fill", "building.2.fill", "calendar", "checklist", "bubble.left.and.bubble.right.fill", "chart.bar.xaxis", "target"]
   },
   {
@@ -86,7 +86,7 @@
     "keywords": ["video", "videos", "movie", "movies", "film", "films", "clips", "youtube", "tiktok", "reels", "edit", "edits"],
     "color": "#6D7BFF",
     "symbolName": "film.fill",
-    "colors": ["#6D7BFF", "#7C3AED", "#4361EE", "#E84855", "#FF5C8A", "#577590"],
+    "colors": ["#7C3AED", "#A855F7", "#E84855", "#FF5C8A", "#F97316", "#64748B"],
     "symbolNames": ["film.fill", "video.fill", "play.rectangle.fill", "movieclapper.fill", "sparkles.tv.fill", "rectangle.on.rectangle.angled", "play.circle.fill"]
   },
   {
@@ -95,7 +95,7 @@
     "keywords": ["school", "class", "classes", "course", "courses", "homework", "study", "studies", "college", "university", "lesson", "lessons"],
     "color": "#00A896",
     "symbolName": "graduationcap.fill",
-    "colors": ["#00A896", "#14B8A6", "#06D6A0", "#37A2FF", "#4F7DFF", "#F2B84B"],
+    "colors": ["#FACC15", "#F59E0B", "#A78BFA", "#34D399", "#FB7185", "#94A3B8"],
     "symbolNames": ["graduationcap.fill", "book.closed.fill", "pencil.and.ruler.fill", "studentdesk", "list.clipboard.fill", "brain.head.profile", "books.vertical.fill"]
   },
   {
@@ -104,7 +104,7 @@
     "keywords": ["download", "downloads", "install", "installer", "pkg", "dmg", "incoming", "drop", "inbox"],
     "color": "#00A7E1",
     "symbolName": "arrow.down.circle.fill",
-    "colors": ["#00A7E1", "#37A2FF", "#4F7DFF", "#14B8A6", "#8C9AA6", "#577590"],
+    "colors": ["#38BDF8", "#F59E0B", "#94A3B8", "#34D399", "#A78BFA", "#F97316"],
     "symbolNames": ["arrow.down.circle.fill", "tray.and.arrow.down.fill", "square.and.arrow.down.fill", "icloud.and.arrow.down.fill", "shippingbox.fill", "tray.fill"]
   },
   {
@@ -126,9 +126,27 @@
     "symbolNames": ["heart.fill", "cross.case.fill", "pills.fill", "figure.run", "waveform.path.ecg", "stethoscope", "dumbbell.fill"]
   },
   {
+    "id": "family",
+    "displayName": "Family",
+    "keywords": ["family", "parents", "parent", "mom", "dad", "mother", "father", "sibling", "siblings", "kids", "children", "child", "relatives", "grandma", "grandpa"],
+    "color": "#FB7185",
+    "symbolName": "person.3.fill",
+    "colors": ["#FB7185", "#F472B6", "#A78BFA", "#60A5FA", "#34D399", "#FACC15"],
+    "symbolNames": ["person.3.fill", "person.2.fill", "house.fill", "heart.fill", "photo.fill", "gift.fill"]
+  },
+  {
+    "id": "relationship",
+    "displayName": "Relationship",
+    "keywords": ["girlfriend", "boyfriend", "partner", "spouse", "wife", "husband", "date", "dates", "anniversary", "relationship", "valentine", "love"],
+    "color": "#F472B6",
+    "symbolName": "heart.fill",
+    "colors": ["#F472B6", "#FB7185", "#F43F5E", "#C084FC", "#A78BFA", "#FACC15"],
+    "symbolNames": ["heart.fill", "heart.circle.fill", "person.2.fill", "gift.fill", "message.fill", "sparkles"]
+  },
+  {
     "id": "home",
     "displayName": "Home",
-    "keywords": ["home", "house", "apartment", "rent", "mortgage", "utilities", "repair", "repairs", "family", "chores"],
+    "keywords": ["home", "house", "apartment", "rent", "mortgage", "utilities", "repair", "repairs", "chores"],
     "color": "#A06C48",
     "symbolName": "house.fill",
     "colors": ["#A06C48", "#E76F51", "#F2B84B", "#8C9AA6", "#4D908E", "#577590"],
@@ -196,6 +214,33 @@
     "symbolName": "star.fill",
     "colors": ["#A78BFA", "#C084FC", "#F472B6", "#FACC15", "#60A5FA", "#34D399"],
     "symbolNames": ["star.fill", "heart.fill", "bookmark.fill", "pin.fill", "flag.fill", "sparkles"]
+  },
+  {
+    "id": "shopping",
+    "displayName": "Shopping",
+    "keywords": ["shopping", "shop", "orders", "order", "purchases", "purchase", "wishlist", "cart", "returns", "return"],
+    "color": "#F97316",
+    "symbolName": "bag.fill",
+    "colors": ["#F97316", "#FB923C", "#F59E0B", "#84CC16", "#22C55E", "#38BDF8"],
+    "symbolNames": ["bag.fill", "cart.fill", "creditcard.fill", "shippingbox.fill", "tag.fill", "gift.fill"]
+  },
+  {
+    "id": "events",
+    "displayName": "Events",
+    "keywords": ["event", "events", "party", "parties", "birthday", "wedding", "holiday", "holidays", "celebration", "calendar"],
+    "color": "#FACC15",
+    "symbolName": "calendar",
+    "colors": ["#FACC15", "#F97316", "#FB7185", "#A78BFA", "#38BDF8", "#34D399"],
+    "symbolNames": ["calendar", "gift.fill", "star.fill", "sparkles", "ticket.fill", "flag.fill"]
+  },
+  {
+    "id": "vehicles",
+    "displayName": "Vehicles",
+    "keywords": ["car", "cars", "vehicle", "vehicles", "truck", "garage", "maintenance", "oil", "insurance", "parking"],
+    "color": "#38BDF8",
+    "symbolName": "car.fill",
+    "colors": ["#38BDF8", "#60A5FA", "#64748B", "#F97316", "#22C55E", "#A78BFA"],
+    "symbolNames": ["car.fill", "fuelpump.fill", "wrench.and.screwdriver.fill", "map.fill", "speedometer", "key.fill"]
   },
   {
     "id": "legal",

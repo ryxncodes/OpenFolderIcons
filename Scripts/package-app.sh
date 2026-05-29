@@ -32,7 +32,7 @@ cat > "$CONTENTS_DIR/Info.plist" <<'PLIST'
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>0.1.0</string>
+  <string>0.2.0</string>
   <key>CFBundleVersion</key>
   <string>1</string>
   <key>LSMinimumSystemVersion</key>
@@ -43,26 +43,6 @@ cat > "$CONTENTS_DIR/Info.plist" <<'PLIST'
   <string>Open Folder Icons uses Finder automation to refresh Finder windows after folder icons change.</string>
   <key>NSServices</key>
   <array>
-    <dict>
-      <key>NSMenuItem</key>
-      <dict>
-        <key>default</key>
-        <string>Apply Folder Icon</string>
-      </dict>
-      <key>NSMessage</key>
-      <string>applyFolderIcon</string>
-      <key>NSSendFileTypes</key>
-      <array>
-        <string>public.folder</string>
-      </array>
-      <key>NSRequiredContext</key>
-      <dict>
-        <key>NSTextContent</key>
-        <string>FilePath</string>
-      </dict>
-      <key>NSPortName</key>
-      <string>OpenFolderIcons</string>
-    </dict>
     <dict>
       <key>NSMenuItem</key>
       <dict>
@@ -91,6 +71,26 @@ cat > "$CONTENTS_DIR/Info.plist" <<'PLIST'
       </dict>
       <key>NSMessage</key>
       <string>rerollFolderIcon</string>
+      <key>NSSendFileTypes</key>
+      <array>
+        <string>public.folder</string>
+      </array>
+      <key>NSRequiredContext</key>
+      <dict>
+        <key>NSTextContent</key>
+        <string>FilePath</string>
+      </dict>
+      <key>NSPortName</key>
+      <string>OpenFolderIcons</string>
+    </dict>
+    <dict>
+      <key>NSMenuItem</key>
+      <dict>
+        <key>default</key>
+        <string>Edit Folder Icon</string>
+      </dict>
+      <key>NSMessage</key>
+      <string>editFolderIcon</string>
       <key>NSSendFileTypes</key>
       <array>
         <string>public.folder</string>

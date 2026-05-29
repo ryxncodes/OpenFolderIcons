@@ -6,14 +6,21 @@ It watches folders you choose, classifies new or renamed folders with local rule
 
 No accounts. No telemetry. No subscriptions. No cloud AI calls.
 
+## Screenshots
+
+![Open Folder Icons applied to folders](Assets/screenshots/finder-folders.png)
+
+![Manual folder icon editor](Assets/screenshots/manual-editor.png)
+
 ## Features
 
 - Automatically styles new and renamed folders in watched locations
 - Uses a local, editable taxonomy in JSON
 - Generates stable color/icon choices from folder names
 - Re-rolls individual folders when a generated choice is not ideal
+- Lets users manually edit a folder's color and symbol
 - Shows a preview grid before applying icons
-- Adds Finder Services for right-click apply, re-roll, and reset
+- Adds Finder Services for right-click edit, re-roll, and reset
 - Optionally keeps watched Finder windows in icon view
 - Can launch automatically at login
 - Runs as a lightweight menu-bar app
@@ -58,6 +65,7 @@ Scripts/package-release.sh
 Open the app and use the menu-bar folder icon.
 
 - **Preview Icons...** shows sample generated icons.
+- **Edit Folder Icon...** opens a manual editor for one folder.
 - **Settings...** lets you choose watched folders and enable icon-view preservation.
 - **Launch at login** can be enabled from Settings.
 - **Apply Icons Now** refreshes all folders in watched locations.
@@ -66,8 +74,8 @@ Open the app and use the menu-bar folder icon.
 
 Finder integration is available from the right-click **Services** submenu:
 
-- **Apply Folder Icon**
 - **Re-roll Folder Icon**
+- **Edit Folder Icon**
 - **Reset Folder Icon**
 
 macOS may take a moment to register Services after the first launch.
@@ -124,9 +132,10 @@ Open Folder Icons uses SF Symbols by name at runtime. SF Symbols are provided by
 
 Future bundled icon packs should be permissively licensed and documented before inclusion.
 
+Built with help from OpenAI Codex.
+
 ## Roadmap
 
 - Top-level Finder context menu integration with Finder Sync
-- Folder editing UI
 - Custom imported overlays
 - Optional local or bring-your-own-key AI suggestions
